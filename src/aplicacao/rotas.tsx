@@ -1,6 +1,7 @@
 import type { RouteRecord } from "vite-react-ssg";
 
 import { Raiz } from "@/aplicacao/raiz";
+import PaginaErro from "@/apresentacao/paginas/pagina_erro";
 import { LayoutAero } from "@/apresentacao/componentes/layout/layout_aero";
 import PaginaCases from "@/apresentacao/paginas/pagina_cases";
 import PaginaContato from "@/apresentacao/paginas/pagina_contato";
@@ -20,6 +21,7 @@ export const rotas: RouteRecord[] = [
   {
     path: "/",
     element: <Raiz />,
+    errorElement: <PaginaErro />,
     children: [
       {
         element: <LayoutAero />,
