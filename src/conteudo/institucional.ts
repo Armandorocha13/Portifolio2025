@@ -30,7 +30,6 @@ export type Case = {
   resultado: string;
   video: { src: string; capa: string; descricao: string };
   cenas: { nome: string; imagem: string; alt: string }[];
-  tags: string[];
   chamada: { texto: string; mensagem: string };
 };
 
@@ -67,7 +66,6 @@ export const CASES: Case[] = [
         alt: "Alerta no canteiro: capacetes e coletes em verde e área de risco em vermelho",
       },
     ],
-    tags: ["Python", "OpenCV", "YOLOv8", "ONNX Runtime"],
     chamada: {
       texto: "Quero testar na minha operação",
       mensagem: "Olá! Vi a demonstração da AERO Visão e quero testar na minha operação.",

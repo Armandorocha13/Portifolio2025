@@ -117,14 +117,7 @@ function CartaoCase({ item }: { item: Case }) {
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
-          <ul className="flex flex-wrap gap-2" aria-label="Tecnologias usadas">
-            {item.tags.map((tag) => (
-              <li key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-                {tag}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-10 flex justify-center border-t border-border pt-6">
           <a
             href={linkWhatsApp(item.chamada.mensagem)}
             target="_blank"
