@@ -117,7 +117,21 @@ function CartaoCase({ item }: { item: Case }) {
           ))}
         </ul>
 
-        <div className="mt-10 flex justify-center border-t border-border pt-6">
+        <div className="mt-10 flex flex-wrap justify-center gap-3 border-t border-border pt-6">
+          {item.demo && (
+            <a
+              href={item.demo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "h-auto gap-2 whitespace-normal rounded-full px-6 py-3 text-center"
+              )}
+            >
+              {item.demo.texto}
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          )}
           <a
             href={linkWhatsApp(item.chamada.mensagem)}
             target="_blank"
