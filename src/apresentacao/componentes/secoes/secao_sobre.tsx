@@ -64,7 +64,7 @@ export const AboutSection = () => {
           >
             {/* Texto de apresentação */}
             <p className="body-md">
-              Sou <strong>Analista de Dados</strong> com atuação em <strong>engenharia de dados</strong> e BI no setor de infraestrutura e operações, hoje na FFA Infraestrutura. Certificado Microsoft Azure Data Fundamentals (DP-900) e graduando em Análise e Desenvolvimento de Sistemas (UVA, 2026).
+              Sou <strong>Analista de Dados</strong> com atuação em <strong>engenharia de dados</strong> e BI no setor de infraestrutura e operações, hoje na FFA Infraestrutura. Certificado Microsoft Azure Data Fundamentals (DP-900) e formado em Análise e Desenvolvimento de Sistemas (UVA).
             </p>
 
             <p className="body-md">

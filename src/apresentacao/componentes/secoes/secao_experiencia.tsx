@@ -29,7 +29,7 @@ const experiencias: Experiencia[] = [
 const formacao = {
   curso: "Análise e Desenvolvimento de Sistemas",
   instituicao: "Universidade Veiga de Almeida (UVA)",
-  periodo: "Previsão de conclusão: 2026",
+  periodo: "Concluído",
   destaques: ["Banco de Dados", "Análise de Dados", "Engenharia de Dados"],
 };
 
