@@ -20,8 +20,7 @@ const PaginaPrivacidade = () => (
             <h2 className="heading-md mb-3 text-foreground">Quais dados coletamos</h2>
             <p>
               Quando você entra em contato pelo site, pelo WhatsApp ou pelo Instagram, recebemos os dados que você
-              escolhe informar, como nome, e-mail, telefone e a descrição do seu projeto. O site também registra
-              estatísticas de acesso agregadas, sem identificar quem visita.
+              escolhe informar, como nome, e-mail, telefone e a descrição do seu projeto.
             </p>
           </div>
           <div>

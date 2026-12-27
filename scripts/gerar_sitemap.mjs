@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 
 const SITE = "https://www.aero-code.tech";
 const DIST = "dist";
-const IGNORAR = [/^404\.html$/, /^prototipo\//, /^index\.html$/];
+const IGNORAR = [/^404\.html$/, /^index\.html$/];
 
 function listar(dir) {
   return readdirSync(dir).flatMap((nome) => {
@@ -27,5 +27,5 @@ ${urls.map((u) => `  <url><loc>${SITE}${u === "/" ? "/" : u}</loc><lastmod>${hoj
 </urlset>
 `;
 writeFileSync(join(DIST, "sitemap.xml"), xml);
-writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /prototipo/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`sitemap.xml com ${urls.length} páginas`);
