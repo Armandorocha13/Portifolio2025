@@ -25,12 +25,12 @@ export type Case = {
   slug: string;
   titulo: string;
   servico: string;
-  problema: string;
-  solucao: string;
-  resultado: string;
-  video: { src: string; capa: string; descricao: string };
-  cenas: { nome: string; imagem: string; alt: string }[];
-  /** Demonstração aberta em outro site */
+  etapas: { rotulo: string; texto: string }[];
+  /** Destaque do card: vídeo ou, na falta dele, uma imagem */
+  video?: { src: string; capa: string; descricao: string };
+  imagem?: { src: string; alt: string };
+  cenas?: { nome: string; imagem: string; alt: string }[];
+  /** Link para ver o projeto em outro site */
   demo?: { texto: string; url: string };
   chamada: { texto: string; mensagem: string };
 };
@@ -41,11 +41,19 @@ export const CASES: Case[] = [
     slug: "aero-visao",
     titulo: "AERO Visão",
     servico: "Solução sob medida",
-    problema: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco.",
-    solucao:
-      "Um script em Python, com visão computacional e um conjunto de bibliotecas, analisa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",
-    resultado:
-      "Na demonstração, com vídeos de bancos gratuitos, o alerta de área de risco disparou nas três cenas e a foto foi salva.",
+    etapas: [
+      { rotulo: "Problema", texto: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco." },
+      {
+        rotulo: "Solução",
+        texto:
+          "Um script em Python, com visão computacional e um conjunto de bibliotecas, analisa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",
+      },
+      {
+        rotulo: "Resultado",
+        texto:
+          "Na demonstração, com vídeos de bancos gratuitos, o alerta de área de risco disparou nas três cenas e a foto foi salva.",
+      },
+    ],
     video: {
       src: "/projetos/aero-visao-demo.mp4",
       capa: "/projetos/aero-visao-capa.webp",
@@ -72,6 +80,31 @@ export const CASES: Case[] = [
     chamada: {
       texto: "Quero testar na minha operação",
       mensagem: "Olá! Vi a demonstração da AERO Visão e quero testar na minha operação.",
+    },
+  },
+  {
+    slug: "site-andrea-miranda",
+    titulo: "Site de Andrea Miranda, psicanalista clínica",
+    servico: "Sites",
+    etapas: [
+      { rotulo: "Cliente", texto: "Andrea Miranda, psicanalista clínica, com atendimento a adultos e adolescentes." },
+      {
+        rotulo: "O que o site apresenta",
+        texto: "Sobre a profissional, serviços, como funciona o primeiro atendimento, endereço e horários.",
+      },
+      {
+        rotulo: "Contato",
+        texto: "Botão para agendar consulta e formulário que envia a mensagem pelo WhatsApp.",
+      },
+    ],
+    imagem: {
+      src: "/projetos/site-andrea-miranda.webp",
+      alt: "Página inicial do site de Andrea Miranda, com o título Psicanalise para transformação e bem-estar e o botão Agendar Consulta",
+    },
+    demo: { texto: "Visitar o site", url: "https://psi-andrei-miranda.vercel.app/" },
+    chamada: {
+      texto: "Quero um site assim",
+      mensagem: "Olá! Vi o site da Andrea Miranda nos cases e quero um site para o meu negócio.",
     },
   },
 ];

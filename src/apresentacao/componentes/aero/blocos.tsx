@@ -65,12 +65,6 @@ export function ListaProcesso() {
 }
 
 function CartaoCase({ item }: { item: Case }) {
-  const etapas = [
-    { rotulo: "Problema", texto: item.problema },
-    { rotulo: "Solução", texto: item.solucao },
-    { rotulo: "Resultado", texto: item.resultado },
-  ];
-
   return (
     <article aria-label={item.titulo} className="overflow-hidden rounded-3xl border border-border bg-card/60">
       <div className="p-6 md:p-10">
@@ -79,19 +73,31 @@ function CartaoCase({ item }: { item: Case }) {
         </div>
       </div>
 
-      <video
-        src={item.video.src}
-        poster={item.video.capa}
-        controls
-        playsInline
-        preload="none"
-        aria-label={item.video.descricao}
-        className="aspect-video w-full border-y border-border bg-black"
-      />
+      {item.video && (
+        <video
+          src={item.video.src}
+          poster={item.video.capa}
+          controls
+          playsInline
+          preload="none"
+          aria-label={item.video.descricao}
+          className="aspect-video w-full border-y border-border bg-black"
+        />
+      )}
+      {item.imagem && (
+        <img
+          src={item.imagem.src}
+          alt={item.imagem.alt}
+          width={1264}
+          height={711}
+          loading="lazy"
+          className="aspect-video w-full border-y border-border object-cover"
+        />
+      )}
 
       <div className="p-6 md:p-10">
         <dl className="grid gap-8 md:grid-cols-3">
-          {etapas.map((etapa) => (
+          {item.etapas.map((etapa) => (
             <div key={etapa.rotulo} className="border-t border-border pt-4">
               <dt className="mono mb-2 text-xs">{etapa.rotulo}</dt>
               <dd className="text-base leading-relaxed text-foreground">{etapa.texto}</dd>
@@ -99,6 +105,7 @@ function CartaoCase({ item }: { item: Case }) {
           ))}
         </dl>
 
+        {item.cenas && (
         <ul className="mt-10 grid gap-4 sm:grid-cols-3">
           {item.cenas.map((cena) => (
             <li key={cena.nome}>
@@ -116,6 +123,7 @@ function CartaoCase({ item }: { item: Case }) {
             </li>
           ))}
         </ul>
+        )}
 
         <div className="mt-10 flex flex-wrap justify-center gap-3 border-t border-border pt-6">
           {item.demo && (
