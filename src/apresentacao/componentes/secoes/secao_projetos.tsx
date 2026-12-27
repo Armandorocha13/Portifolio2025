@@ -1,13 +1,14 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Github } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Github, Play, X } from "lucide-react";
 import { Button } from "@/compartilhado/interface/botao";
 
 type ProjetoPortfolio = {
   titulo: string;
   descricao: string;
   tags: string[];
-  github: string;
+  github?: string;
+  video?: string;
   imagem: string;
   imagemAlt: string;
 };
@@ -22,10 +23,30 @@ const projetos: ProjetoPortfolio[] = [
     imagem: "/projetos/axis-automate.webp",
     imagemAlt: "Interface do AXIS automate aberta no Painel de Controle dos Robôs de extração",
   },
+  {
+    titulo: "AERO Visão",
+    descricao:
+      "MVP de segurança por câmera com IA: detecta pessoa, capacete e colete refletivo no vídeo, desenha a área de risco na tela e registra alerta com foto da ocorrência quando alguém entra na zona. Demonstração com três cenários reais (pedreira, galpão logístico e canteiro de obra), modelo YOLOv8 de EPI rodando local em ONNX, sem custo de API.",
+    tags: ["Python", "OpenCV", "YOLOv8", "ONNX Runtime", "Visão Computacional", "IA"],
+    video: "/projetos/aero-visao-demo.mp4",
+    imagem: "/projetos/aero-visao.webp",
+    imagemAlt:
+      "Demonstração da AERO Visão detectando trabalhadores de capacete e colete em canteiro de obra, com área de risco desenhada na tela",
+  },
 ];
 
 export const ProjectsSection = () => {
+  const [videoAberto, setVideoAberto] = useState<ProjetoPortfolio | null>(null);
   const ref = useRef(null);
+
+  useEffect(() => {
+    if (!videoAberto) return;
+    const fecharComEsc = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") setVideoAberto(null);
+    };
+    window.addEventListener("keydown", fecharComEsc);
+    return () => window.removeEventListener("keydown", fecharComEsc);
+  }, [videoAberto]);
   const estaVisivel = useInView(ref, { once: true, margin: "-100px" });
 
   return (
@@ -50,7 +71,7 @@ export const ProjectsSection = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={estaVisivel ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="mx-auto grid max-w-4xl grid-cols-1 gap-6"
+          className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2"
         >
           {projetos.map((projeto) => {
             return (
@@ -86,13 +107,26 @@ export const ProjectsSection = () => {
                     ))}
                   </div>
 
-                  <div className="mt-auto flex justify-center">
-                    <a href={projeto.github} target="_blank" rel="noopener noreferrer">
-                      <Button size="sm" variant="outline" className="gap-2">
-                        <Github className="h-4 w-4" />
-                        Ver repositório
+                  <div className="mt-auto flex justify-center gap-3">
+                    {projeto.video && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-2"
+                        onClick={() => setVideoAberto(projeto)}
+                      >
+                        <Play className="h-4 w-4" />
+                        Ver demonstração
                       </Button>
-                    </a>
+                    )}
+                    {projeto.github && (
+                      <a href={projeto.github} target="_blank" rel="noopener noreferrer">
+                        <Button size="sm" variant="outline" className="gap-2">
+                          <Github className="h-4 w-4" />
+                          Ver repositório
+                        </Button>
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -100,6 +134,54 @@ export const ProjectsSection = () => {
           })}
         </motion.div>
       </div>
+
+      {videoAberto?.video && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Demonstração do ${videoAberto.titulo}`}
+          onClick={() => setVideoAberto(null)}
+        >
+          <div
+            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/20 bg-background"
+            onClick={(evento) => evento.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3">
+              <h3 className="text-base font-semibold">{videoAberto.titulo} - demonstração</h3>
+              <button
+                type="button"
+                onClick={() => setVideoAberto(null)}
+                aria-label="Fechar demonstração"
+                className="rounded-full p-1 transition-opacity hover:opacity-70"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <video
+              src={videoAberto.video}
+              poster={videoAberto.imagem}
+              controls
+              autoPlay
+              playsInline
+              preload="none"
+              className="aspect-video w-full bg-black"
+            />
+            <div className="grid grid-cols-3 gap-2 p-4">
+              {[
+                { src: "/projetos/alerta-pedreira.jpg", legenda: "Alerta na pedreira" },
+                { src: "/projetos/alerta-galpao.jpg", legenda: "Alerta no galpão logístico" },
+                { src: "/projetos/alerta-obra.jpg", legenda: "Alerta no canteiro de obra" },
+              ].map((foto) => (
+                <figure key={foto.src}>
+                  <img src={foto.src} alt={foto.legenda} loading="lazy" className="aspect-video w-full rounded-lg object-cover" />
+                  <figcaption className="mt-1 text-center text-xs text-muted-foreground">{foto.legenda}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
