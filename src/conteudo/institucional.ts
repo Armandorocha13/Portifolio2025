@@ -25,8 +25,6 @@ export type Case = {
   slug: string;
   titulo: string;
   servico: string;
-  /** Deixa claro o estágio do projeto (demonstração, piloto, cliente) */
-  selo: string;
   problema: string;
   solucao: string;
   resultado: string;
@@ -42,7 +40,6 @@ export const CASES: Case[] = [
     slug: "aero-visao",
     titulo: "AERO Visão: a câmera que você já tem passa a vigiar a área de risco",
     servico: "Solução sob medida",
-    selo: "Demonstração do MVP (Fase 0)",
     problema: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco.",
     solucao:
       "A IA usa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",

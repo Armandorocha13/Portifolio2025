@@ -76,9 +76,6 @@ function CartaoCase({ item }: { item: Case }) {
       <div className="p-6 md:p-10">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="mono text-xs">{item.servico}</span>
-          <span className="inline-block rounded-full border border-foreground/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-foreground">
-            {item.selo}
-          </span>
         </div>
         <h3 className="heading-lg max-w-3xl">{item.titulo}</h3>
       </div>

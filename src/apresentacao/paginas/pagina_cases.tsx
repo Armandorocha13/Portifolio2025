@@ -14,7 +14,7 @@ const PaginaCases = () => (
           nivel="h1"
           rotulo="Cases"
           titulo="Problema, solução e resultado"
-          texto="Projetos com demonstração prática, com o estágio de cada um indicado."
+          texto="Projetos com demonstração prática."
         />
         <CartoesCases />
       </div>
