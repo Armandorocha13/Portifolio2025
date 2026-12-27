@@ -64,61 +64,89 @@ export function ListaProcesso() {
   );
 }
 
-export function SeloExemplo() {
-  return (
-    <span className="inline-block rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-      Projeto de exemplo
-    </span>
-  );
-}
-
 function CartaoCase({ item }: { item: Case }) {
+  const etapas = [
+    { rotulo: "Problema", texto: item.problema },
+    { rotulo: "Solução", texto: item.solucao },
+    { rotulo: "Resultado", texto: item.resultado },
+  ];
+
   return (
-    <article
-      className={cn("flex flex-col rounded-2xl border border-border bg-card/60 p-6", item.video && "md:col-span-2")}
-    >
-      {item.video && (
-        <video
-          src={item.video.src}
-          poster={item.video.capa}
-          controls
-          playsInline
-          preload="none"
-          aria-label={item.video.descricao}
-          className="mb-6 aspect-video w-full rounded-xl bg-black"
-        />
-      )}
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="mono text-xs">{item.servico}</span>
-        {item.exemplo && <SeloExemplo />}
-        {item.selo && (
-          <span className="inline-block rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+    <article className="overflow-hidden rounded-3xl border border-border bg-card/60">
+      <div className="p-6 md:p-10">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <span className="mono text-xs">{item.servico}</span>
+          <span className="inline-block rounded-full border border-foreground/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-foreground">
             {item.selo}
           </span>
-        )}
+        </div>
+        <h3 className="heading-lg max-w-3xl">{item.titulo}</h3>
       </div>
-      <h3 className="heading-md mb-5">{item.titulo}</h3>
-      <dl className="space-y-4">
-        <div>
-          <dt className="mono mb-1 text-xs">Problema</dt>
-          <dd className="body-md">{item.problema}</dd>
+
+      <video
+        src={item.video.src}
+        poster={item.video.capa}
+        controls
+        playsInline
+        preload="none"
+        aria-label={item.video.descricao}
+        className="aspect-video w-full border-y border-border bg-black"
+      />
+
+      <div className="p-6 md:p-10">
+        <dl className="grid gap-8 md:grid-cols-3">
+          {etapas.map((etapa) => (
+            <div key={etapa.rotulo} className="border-t border-border pt-4">
+              <dt className="mono mb-2 text-xs">{etapa.rotulo}</dt>
+              <dd className="text-base leading-relaxed text-foreground">{etapa.texto}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+          {item.cenas.map((cena) => (
+            <li key={cena.nome}>
+              <a href={cena.imagem} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar foto: ${cena.nome}`}>
+                <img
+                  src={cena.imagem}
+                  alt={cena.alt}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  className="aspect-video w-full rounded-xl border border-border object-cover transition-opacity hover:opacity-80"
+                />
+              </a>
+              <span className="mono mt-2 block text-xs">{cena.nome}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-6 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap gap-2" aria-label="Tecnologias usadas">
+            {item.tags.map((tag) => (
+              <li key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={linkWhatsApp(item.chamada.mensagem)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ size: "lg" }), "h-auto gap-2 whitespace-normal rounded-full px-6 py-3 text-center")}
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {item.chamada.texto}
+          </a>
         </div>
-        <div>
-          <dt className="mono mb-1 text-xs">Solução</dt>
-          <dd className="body-md">{item.solucao}</dd>
-        </div>
-        <div>
-          <dt className="mono mb-1 text-xs">Resultado</dt>
-          <dd className="text-base leading-relaxed text-foreground">{item.resultado}</dd>
-        </div>
-      </dl>
+      </div>
     </article>
   );
 }
 
 export function CartoesCases() {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-6">
       {CASES.map((item) => (
         <CartaoCase key={item.slug} item={item} />
       ))}

@@ -25,59 +25,56 @@ export type Case = {
   slug: string;
   titulo: string;
   servico: string;
-  /** true = projeto ilustrativo, exibido com o selo "Projeto de exemplo" */
-  exemplo: boolean;
+  /** Deixa claro o estágio do projeto (demonstração, piloto, cliente) */
+  selo: string;
   problema: string;
   solucao: string;
   resultado: string;
-  /** Selo de status, para projetos que não são exemplo nem case de cliente */
-  selo?: string;
-  video?: { src: string; capa: string; descricao: string };
+  video: { src: string; capa: string; descricao: string };
+  cenas: { nome: string; imagem: string; alt: string }[];
+  tags: string[];
+  chamada: { texto: string; mensagem: string };
 };
 
-/**
- * PENDENTE: substituir por cases reais e autorizados pelos clientes.
- * Enquanto isso, os exemplos abaixo aparecem com o selo "Projeto de exemplo".
- */
+/** Só entram projetos com demonstração prática; cases de clientes, apenas com autorização. */
 export const CASES: Case[] = [
   {
     slug: "aero-visao",
-    titulo: "AERO Visão: segurança por câmera com IA",
+    titulo: "AERO Visão: a câmera que você já tem passa a vigiar a área de risco",
     servico: "Solução sob medida",
-    exemplo: false,
     selo: "Demonstração do MVP (Fase 0)",
-    video: {
-      src: "/projetos/aero-visao-demo.mp4",
-      capa: "/projetos/aero-visao.webp",
-      descricao: "Vídeo da AERO Visão detectando pessoa, capacete e colete e alertando sobre área de risco",
-    },
     problema: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco.",
     solucao:
       "A IA usa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",
     resultado:
       "Na demonstração, com vídeos de bancos gratuitos, o alerta de área de risco disparou nas três cenas e a foto foi salva.",
-  },
-  {
-    slug: "relatorio-diario-automatico",
-    titulo: "Relatório diário que chega pronto",
-    servico: "Automações",
-    exemplo: true,
-    problema:
-      "Uma empresa de serviços de campo montava todo dia um relatório juntando dados de três portais diferentes, à mão.",
-    solucao:
-      "Um robô coleta os dados nos portais de madrugada, confere as informações e monta a planilha consolidada.",
-    resultado: "O relatório chega no e-mail da gestão antes do início do expediente, sem ninguém montar.",
-  },
-  {
-    slug: "site-negocio-local",
-    titulo: "Site que leva o cliente ao WhatsApp",
-    servico: "Sites",
-    exemplo: true,
-    problema:
-      "Um negócio local dependia só do Instagram e perdia clientes que procuravam o serviço no Google.",
-    solucao:
-      "Um site de uma página, rápido no celular, com serviços, área de atendimento e botão de WhatsApp em cada seção.",
-    resultado: "Quem procura o serviço encontra a empresa e chega ao WhatsApp com um toque.",
+    video: {
+      src: "/projetos/aero-visao-demo.mp4",
+      capa: "/projetos/aero-visao-capa.webp",
+      descricao: "Vídeo da AERO Visão detectando pessoa, capacete e colete e alertando sobre área de risco",
+    },
+    cenas: [
+      {
+        nome: "Pedreira / britador",
+        imagem: "/projetos/alerta-pedreira.jpg",
+        alt: "Alerta na pedreira: trabalhador contornado em vermelho dentro da área de risco",
+      },
+      {
+        nome: "Galpão logístico",
+        imagem: "/projetos/alerta-galpao.jpg",
+        alt: "Alerta no galpão: pessoa na empilhadeira contornada em vermelho junto à área de risco",
+      },
+      {
+        nome: "Canteiro de obra",
+        imagem: "/projetos/alerta-obra.jpg",
+        alt: "Alerta no canteiro: capacetes e coletes em verde e área de risco em vermelho",
+      },
+    ],
+    tags: ["Python", "OpenCV", "YOLOv8", "ONNX Runtime"],
+    chamada: {
+      texto: "Quero testar na minha operação",
+      mensagem: "Olá! Vi a demonstração da AERO Visão e quero testar na minha operação.",
+    },
   },
 ];
 
