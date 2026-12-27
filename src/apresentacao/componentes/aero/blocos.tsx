@@ -72,12 +72,11 @@ function CartaoCase({ item }: { item: Case }) {
   ];
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-border bg-card/60">
+    <article aria-label={item.titulo} className="overflow-hidden rounded-3xl border border-border bg-card/60">
       <div className="p-6 md:p-10">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="mono text-xs">{item.servico}</span>
         </div>
-        <h3 className="heading-lg max-w-3xl">{item.titulo}</h3>
       </div>
 
       <video

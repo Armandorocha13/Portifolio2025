@@ -38,7 +38,7 @@ export type Case = {
 export const CASES: Case[] = [
   {
     slug: "aero-visao",
-    titulo: "AERO Visão: a câmera que você já tem passa a vigiar a área de risco",
+    titulo: "AERO Visão",
     servico: "Solução sob medida",
     problema: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco.",
     solucao:
