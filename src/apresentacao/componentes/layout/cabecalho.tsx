@@ -112,7 +112,7 @@ export function Header({ links, acao, numerado = false }: HeaderProps) {
 					<span className="text-muted-foreground">AeroCode</span>
 					<span className="text-foreground">/&gt;</span>
 				</Link>
-				<div className="hidden items-center gap-8 md:flex">
+				<div className={cn('hidden items-center md:flex', numerado ? 'gap-4 whitespace-nowrap' : 'gap-8')}>
 					{links.map((link, i) => (
 						<ItemMenu
 							key={link.href}
@@ -120,14 +120,14 @@ export function Header({ links, acao, numerado = false }: HeaderProps) {
 							className="text-sm text-muted-foreground hover:text-foreground transition-colors"
 						>
 							{numerado && (
-								<span className="mono text-xs text-foreground mr-1">
+								<span className="mono mr-1 hidden text-xs text-foreground lg:inline">
 									0{i + 2}.
 								</span>
 							)}
 							{link.label}
 						</ItemMenu>
 					))}
-					<BotaoAcao acao={acao} size="sm" className="ml-4" />
+					<BotaoAcao acao={acao} size="sm" className={numerado ? undefined : 'ml-4'} />
 				</div>
 				<Button size="icon" variant="outline" onClick={() => setAberto(!aberto)} className="md:hidden" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={aberto}>
 					<MenuToggleIcon open={aberto} className="size-5" duration={300} />

@@ -1,4 +1,5 @@
 import { Footer } from "@/apresentacao/componentes/layout/rodape";
+import { AeroVisaoSection } from "@/apresentacao/componentes/secoes/secao_aero_visao";
 import { Header } from "@/apresentacao/componentes/layout/cabecalho";
 import { ExperienceSection } from "@/apresentacao/componentes/secoes/secao_experiencia";
 import { AboutSection } from "@/apresentacao/componentes/secoes/secao_sobre";
@@ -15,6 +16,7 @@ const LINKS_PORTFOLIO = [
   { label: "Experiência", href: "#experiencia" },
   { label: "Habilidades", href: "#habilidades" },
   { label: "Projetos", href: "#projetos" },
+  { label: "AERO Visão", href: "#aero-visao" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -28,6 +30,7 @@ const LINKS_PORTFOLIO = [
  * - Experiencia: Experiência profissional e formação
  * - Habilidades: Habilidades técnicas
  * - Projetos: Projetos em destaque
+ * - AERO Visão: Demonstração do MVP de segurança por câmera
  * - Contato: Formulário de contato e redes sociais
  * - Rodape: Rodapé
  */
@@ -47,6 +50,7 @@ const PortfolioArmandoPage = () => {
       <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />
+      <AeroVisaoSection />
       <ContactSection />
       <Footer />
     </main>
