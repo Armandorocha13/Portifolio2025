@@ -6,7 +6,7 @@ import { buttonVariants } from "@/compartilhado/interface/botao";
 
 const passos = [
   "A câmera envia o vídeo",
-  "A IA detecta pessoa, capacete e colete",
+  "O script em Python detecta pessoa, capacete e colete",
   "A área de risco é desenhada na tela",
   "O alerta é registrado com foto da ocorrência",
 ];
@@ -37,10 +37,10 @@ const cenarios = [
   },
 ];
 
-const tags = ["Python", "OpenCV", "YOLOv8", "ONNX Runtime", "Visão Computacional", "IA"];
+const tags = ["Python", "OpenCV", "YOLOv8", "ONNX Runtime", "Visão Computacional"];
 
 /**
- * Componente AERO Visão - Demonstração do MVP de segurança por câmera com IA
+ * Componente AERO Visão - Demonstração do MVP de segurança por câmera com visão computacional
  */
 export const AeroVisaoSection = () => {
   const ref = useRef(null);
@@ -62,7 +62,7 @@ export const AeroVisaoSection = () => {
             AERO <span className="text-muted-foreground">Visão</span>
           </h2>
           <p className="body-lg mb-12 max-w-2xl">
-            Segurança por câmera com IA para quem já tem câmera instalada
+            Segurança por câmera com visão computacional para quem já tem câmera instalada
           </p>
         </motion.div>
 

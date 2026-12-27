@@ -5,7 +5,7 @@ const PaginaCases = () => (
   <>
     <Seo
       titulo="Cases | AERO"
-      descricao="AERO Visão: demonstração de segurança por câmera com IA. Problema, solução e resultado, com vídeo."
+      descricao="AERO Visão: demonstração de segurança por câmera com visão computacional. Problema, solução e resultado, com vídeo."
       caminho="/cases"
     />
     <section className="section-padding pt-32 md:pt-40">

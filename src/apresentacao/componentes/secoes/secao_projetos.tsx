@@ -26,8 +26,8 @@ const projetos: ProjetoPortfolio[] = [
   {
     titulo: "AERO Visão",
     descricao:
-      "MVP de segurança por câmera com IA: detecta pessoa, capacete e colete refletivo no vídeo, desenha a área de risco na tela e registra alerta com foto da ocorrência quando alguém entra na zona. Demonstração com três cenários reais (pedreira, galpão logístico e canteiro de obra), modelo YOLOv8 de EPI rodando local em ONNX, sem custo de API.",
-    tags: ["Python", "OpenCV", "YOLOv8", "ONNX Runtime", "Visão Computacional", "IA"],
+      "MVP de segurança por câmera com visão computacional: um script em Python detecta pessoa, capacete e colete refletivo no vídeo, desenha a área de risco na tela e registra alerta com foto da ocorrência quando alguém entra na zona. Demonstração com três cenários reais (pedreira, galpão logístico e canteiro de obra), modelo YOLOv8 de EPI rodando local em ONNX, sem custo de API.",
+    tags: ["Python", "OpenCV", "YOLOv8", "ONNX Runtime", "Visão Computacional"],
     video: "/projetos/aero-visao-demo.mp4",
     imagem: "/projetos/aero-visao.webp",
     imagemAlt:

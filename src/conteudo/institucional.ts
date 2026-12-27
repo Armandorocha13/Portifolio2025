@@ -41,7 +41,7 @@ export const CASES: Case[] = [
     servico: "Solução sob medida",
     problema: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco.",
     solucao:
-      "A IA usa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",
+      "Um script em Python, com visão computacional e um conjunto de bibliotecas, analisa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",
     resultado:
       "Na demonstração, com vídeos de bancos gratuitos, o alerta de área de risco disparou nas três cenas e a foto foi salva.",
     video: {
