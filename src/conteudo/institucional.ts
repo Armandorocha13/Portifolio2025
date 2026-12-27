@@ -51,7 +51,7 @@ export const CASES: Case[] = [
       {
         rotulo: "Resultado",
         texto:
-          "Na demonstração, com vídeos de bancos gratuitos, o alerta de área de risco disparou nas três cenas e a foto foi salva.",
+          "Na demonstração, o alerta de área de risco disparou nas três cenas (pedreira, galpão e canteiro de obra) e a foto da ocorrência foi salva.",
       },
     ],
     video: {
