@@ -6,6 +6,8 @@ export type Servico = {
   slug: string;
   nome: string;
   chamada: string;
+  /** <title> da página no Google */
+  tituloSeo: string;
   resumo: string;
   paraQuem: string[];
   entregas: string[];
@@ -16,6 +18,7 @@ export const SERVICOS: Servico[] = [
   {
     slug: "sites",
     nome: "Sites",
+    tituloSeo: "Criação de sites para empresas no Rio de Janeiro | AERO",
     chamada: "Um site que transforma visita em conversa",
     resumo:
       "Site institucional ou página de vendas feito sob medida, rápido no celular e pensado para o cliente entrar em contato.",
@@ -36,6 +39,7 @@ export const SERVICOS: Servico[] = [
   {
     slug: "automacoes",
     nome: "Automações",
+    tituloSeo: "Automação de relatórios e tarefas repetitivas | AERO",
     chamada: "As tarefas repetitivas saem da mão da sua equipe",
     resumo:
       "Robôs e rotinas que coletam dados de portais e sistemas, organizam planilhas e enviam relatórios prontos no horário, todos os dias.",
@@ -56,9 +60,10 @@ export const SERVICOS: Servico[] = [
   {
     slug: "solucoes-sob-medida",
     nome: "Soluções sob medida",
+    tituloSeo: "Sistemas sob medida e visão computacional | AERO",
     chamada: "Um sistema do tamanho do seu processo",
     resumo:
-      "Painéis, cadastros e pequenos sistemas web que conectam o que você já usa, como Google Sheets, e-mail e bancos de dados.",
+      "Painéis, cadastros e pequenos sistemas web que conectam o que você já usa, como Google Sheets, e-mail e bancos de dados. Também projetos de visão computacional com câmera, como a demonstração AERO Visão.",
     paraQuem: [
       "A operação cresceu e a planilha não dá mais conta",
       "Cada área tem a sua versão dos números",
@@ -71,7 +76,7 @@ export const SERVICOS: Servico[] = [
       "Entregas em etapas curtas, com validação a cada uma",
       "Suporte e ajustes combinados na proposta",
     ],
-    exemplos: ["Painel de indicadores", "Controle de estoque", "Cadastro e acompanhamento de pedidos"],
+    exemplos: ["Painel de indicadores", "Controle de estoque", "Cadastro e acompanhamento de pedidos", "Alerta de área de risco por câmera (demonstração)"],
   },
 ];
 

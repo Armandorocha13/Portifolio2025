@@ -5,7 +5,7 @@ const PaginaSobre = () => (
   <>
     <Seo
       titulo="Sobre | AERO"
-      descricao="A AERO é um estúdio de software do Rio de Janeiro focado em sites e automações para pequenas e médias empresas."
+      descricao="A AERO é um estúdio de software do Rio de Janeiro focado em sites, automações e sistemas sob medida para pequenas e médias empresas."
       caminho="/sobre"
     />
     <section className="section-padding pt-32 md:pt-40">
@@ -14,7 +14,7 @@ const PaginaSobre = () => (
           nivel="h1"
           rotulo="Sobre"
           titulo="Tecnologia a serviço da rotina, não o contrário"
-          texto="A AERO é um estúdio de software do Rio de Janeiro. Nascemos dentro de operações de campo, automatizando relatórios, conferências e planilhas que tomavam horas por dia. Hoje levamos o mesmo jeito de trabalhar para pequenas e médias empresas."
+          texto="A AERO é um estúdio de software do Rio de Janeiro. Nascemos dentro de operações de campo, automatizando relatórios, conferências e planilhas que tomavam horas por dia. Hoje levamos o mesmo jeito de trabalhar para pequenas e médias empresas, inclusive em projetos de visão computacional, como a demonstração AERO Visão."
         />
         <div className="grid gap-6 md:grid-cols-3">
           {[

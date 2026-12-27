@@ -9,7 +9,7 @@ import { useRevelar } from "@/compartilhado/ganchos/usar_revelar";
 import { buttonVariants } from "@/compartilhado/interface/botao";
 import { PROCESSO } from "@/conteudo/institucional";
 import { SERVICOS } from "@/conteudo/servicos";
-import { SITE } from "@/conteudo/site";
+import { CONTATO, linkInstagram, SITE } from "@/conteudo/site";
 
 const MANIFESTO =
   "Sua equipe não foi contratada para copiar e colar. Cada tarefa repetitiva que a gente tira da mão dela vira tempo para atender, vender e crescer.";
@@ -31,7 +31,23 @@ const PaginaInicio = () => {
 
   return (
     <>
-      <Seo titulo={`${SITE.nome} | ${SITE.promessa}`} descricao={SITE.descricao} caminho="/" />
+      <Seo
+        titulo="AERO | Sites, automações e sistemas sob medida no Rio de Janeiro"
+        descricao="Sites que geram contato, automações que tiram tarefas repetitivas da equipe e sistemas sob medida, incluindo visão computacional para segurança do trabalho."
+        caminho="/"
+        dados={{
+          "@type": "ProfessionalService",
+          name: SITE.nome,
+          url: `${SITE.url}/`,
+          description: SITE.descricao,
+          image: SITE.url + SITE.imagemCompartilhamento,
+          logo: `${SITE.url}/icon-512.png`,
+          telephone: `+${CONTATO.whatsappNumero}`,
+          address: { "@type": "PostalAddress", addressLocality: "Rio de Janeiro", addressRegion: "RJ", addressCountry: "BR" },
+          areaServed: "BR",
+          sameAs: [linkInstagram()],
+        }}
+      />
       <MovimentoHome />
 
       {/* Hero: tipografia gigante, sem desenho no fundo */}

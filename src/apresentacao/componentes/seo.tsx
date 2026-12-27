@@ -10,10 +10,12 @@ type SeoProps = {
   imagem?: string;
   /** true em páginas que não devem aparecer no Google (ex.: 404) */
   semIndexar?: boolean;
+  /** Dados estruturados (schema.org) para os buscadores */
+  dados?: Record<string, unknown>;
 };
 
 /** Title, description, canonical e Open Graph de cada página, gravados no HTML do build */
-export function Seo({ titulo, descricao, caminho, imagem = SITE.imagemCompartilhamento, semIndexar = false }: SeoProps) {
+export function Seo({ titulo, descricao, caminho, imagem = SITE.imagemCompartilhamento, semIndexar = false, dados }: SeoProps) {
   const url = SITE.url + (caminho === "/" ? "/" : caminho);
   const imagemAbsoluta = imagem.startsWith("http") ? imagem : SITE.url + imagem;
   return (
@@ -21,7 +23,7 @@ export function Seo({ titulo, descricao, caminho, imagem = SITE.imagemCompartilh
       <html lang="pt-BR" />
       <title>{titulo}</title>
       <meta name="description" content={descricao} />
-      <link rel="canonical" href={url} />
+      {!semIndexar && <link rel="canonical" href={url} />}
       {semIndexar && <meta name="robots" content="noindex" />}
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="pt_BR" />
@@ -31,6 +33,7 @@ export function Seo({ titulo, descricao, caminho, imagem = SITE.imagemCompartilh
       <meta property="og:description" content={descricao} />
       <meta property="og:image" content={imagemAbsoluta} />
       <meta name="twitter:card" content="summary_large_image" />
+      {dados && <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", ...dados })}</script>}
     </Head>
   );
 }

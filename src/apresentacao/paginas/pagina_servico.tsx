@@ -17,7 +17,7 @@ const PaginaServico = () => {
 
   return (
     <>
-      <Seo titulo={`${servico.nome} | AERO`} descricao={servico.resumo} caminho={`/servicos/${servico.slug}`} />
+      <Seo titulo={servico.tituloSeo} descricao={servico.resumo} caminho={`/servicos/${servico.slug}`} />
       <section className="section-padding pt-32 md:pt-40">
         <div className="container-narrow">
           <CabecalhoSecao nivel="h1" rotulo={servico.nome} titulo={servico.chamada} texto={servico.resumo} />

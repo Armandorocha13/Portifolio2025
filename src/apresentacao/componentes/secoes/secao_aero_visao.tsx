@@ -129,7 +129,7 @@ export const AeroVisaoSection = () => {
           </ul>
 
           <p className="mt-6 rounded-2xl border border-border bg-card/50 p-5 text-sm leading-relaxed text-foreground">
-            Status: demonstração do MVP (Fase 0). Próximos passos: alerta no Telegram, painel de ocorrências e
+            Status: demonstração do MVP (Fase 0), com painel de demonstração. Próximos passos: alerta no Telegram e
             piloto com câmera real.
           </p>
 
