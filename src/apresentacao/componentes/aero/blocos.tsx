@@ -74,10 +74,28 @@ export function SeloExemplo() {
 
 function CartaoCase({ item }: { item: Case }) {
   return (
-    <article className="flex flex-col rounded-2xl border border-border bg-card/60 p-6">
+    <article
+      className={cn("flex flex-col rounded-2xl border border-border bg-card/60 p-6", item.video && "md:col-span-2")}
+    >
+      {item.video && (
+        <video
+          src={item.video.src}
+          poster={item.video.capa}
+          controls
+          playsInline
+          preload="none"
+          aria-label={item.video.descricao}
+          className="mb-6 aspect-video w-full rounded-xl bg-black"
+        />
+      )}
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <span className="mono text-xs">{item.servico}</span>
         {item.exemplo && <SeloExemplo />}
+        {item.selo && (
+          <span className="inline-block rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            {item.selo}
+          </span>
+        )}
       </div>
       <h3 className="heading-md mb-5">{item.titulo}</h3>
       <dl className="space-y-4">

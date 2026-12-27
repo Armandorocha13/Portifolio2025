@@ -30,6 +30,9 @@ export type Case = {
   problema: string;
   solucao: string;
   resultado: string;
+  /** Selo de status, para projetos que não são exemplo nem case de cliente */
+  selo?: string;
+  video?: { src: string; capa: string; descricao: string };
 };
 
 /**
@@ -37,6 +40,23 @@ export type Case = {
  * Enquanto isso, os exemplos abaixo aparecem com o selo "Projeto de exemplo".
  */
 export const CASES: Case[] = [
+  {
+    slug: "aero-visao",
+    titulo: "AERO Visão: segurança por câmera com IA",
+    servico: "Solução sob medida",
+    exemplo: false,
+    selo: "Demonstração do MVP (Fase 0)",
+    video: {
+      src: "/projetos/aero-visao-demo.mp4",
+      capa: "/projetos/aero-visao.webp",
+      descricao: "Vídeo da AERO Visão detectando pessoa, capacete e colete e alertando sobre área de risco",
+    },
+    problema: "Ter câmera instalada não significa que alguém está olhando a imagem na hora do risco.",
+    solucao:
+      "A IA usa o vídeo da câmera para detectar pessoa, capacete e colete refletivo, desenha a área de risco na tela e registra o alerta com foto da ocorrência.",
+    resultado:
+      "Na demonstração, com vídeos de bancos gratuitos, o alerta de área de risco disparou nas três cenas e a foto foi salva.",
+  },
   {
     slug: "relatorio-diario-automatico",
     titulo: "Relatório diário que chega pronto",
